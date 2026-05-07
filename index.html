@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>10-Ruby Class Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-puce:   #482C3D;
+      --deep-ruby:   #8B445C;
+      --lavender:    #A38893;
+      --white-coffee:#E6DCDB;
+      --wenge:       #735453;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Zalando Sans', 'DM Sans', sans-serif;
+      background-color: var(--white-coffee);
+      color: var(--dark-puce);
+    }
+
+    nav {
+      background-color: var(--dark-puce);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav span {
+      font-family: 'Zalando Sans', 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white-coffee);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--lavender);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white-coffee); }
+
+    .hero {
+      background-color: var(--dark-puce);
+      color: var(--white-coffee);
+      text-align: center;
+      padding: 90px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 65% 35%, rgba(139,68,92,0.5) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-family: 'Zalando Sans', 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      margin-top: 10px;
+      color: var(--lavender);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--deep-ruby);
+      margin: 22px auto;
+      position: relative;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 70px 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--dark-puce);
+      border-radius: 3px;
+      padding: 40px 30px;
+      width: 240px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--white-coffee);
+      transition: transform 0.25s, background 0.25s;
+      border-top: 3px solid var(--deep-ruby);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--wenge);
+    }
+
+    .card .label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-family: 'Zalando Sans', 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--lavender);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span>10-Ruby</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="classmates.html">Classmates</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="photos.html">Gallery</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome to 10-Ruby</h1>
+    <div class="divider"></div>
+    <p class="hero-sub">Grade 10 &mdash; Ruby Section &nbsp;&bull;&nbsp; AY 2025&ndash;2026</p>
+    <p class="hero-sub" style="margin-top:6px; letter-spacing:0.06em; text-transform:none; font-size:14px; color:var(--white-coffee); opacity:0.7;">ICT 10 Fourth Quarter Project</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="classmates.html">
+      <div class="label">Section</div>
+      <h3>Classmates</h3>
+      <p>View and add classmates from our section.</p>
+    </a>
+    <a class="card" href="attendance.html">
+      <div class="label">Records</div>
+      <h3>Attendance Tracker</h3>
+      <p>Track daily absences and view the weekly graph.</p>
+    </a>
+    <a class="card" href="photos.html">
+      <div class="label">Memories</div>
+      <h3>Gallery</h3>
+      <p>Photos and highlights of our class activities.</p>
+    </a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Attendance Tracker - 10-Ruby</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <py-config>
+    packages = ["numpy", "matplotlib"]
+  </py-config>
+  <style>
+    :root {
+      --dark-puce:   #482C3D;
+      --deep-ruby:   #8B445C;
+      --lavender:    #A38893;
+      --white-coffee:#E6DCDB;
+      --wenge:       #735453;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--white-coffee);
+      color: var(--dark-puce);
+    }
+
+    nav {
+      background-color: var(--dark-puce);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav span {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white-coffee);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    nav a {
+      color: var(--lavender);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white-coffee); }
+
+    .page-header {
+      background-color: var(--deep-ruby);
+      padding: 48px 40px 40px;
+      color: var(--white-coffee);
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(230,220,219,0.7);
+      letter-spacing: 0.06em;
+    }
+
+    .main-area {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 36px;
+      padding: 50px 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--dark-puce);
+      padding: 32px 28px;
+      width: 280px;
+      border-radius: 3px;
+      border-top: 3px solid var(--deep-ruby);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white-coffee);
+      margin-bottom: 26px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      border-radius: 3px;
+      border: 1.5px solid var(--wenge);
+      background: rgba(230,220,219,0.08);
+      color: var(--white-coffee);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--lavender);
+    }
+
+    select option { background: var(--dark-puce); }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: var(--deep-ruby);
+      color: var(--white-coffee);
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+
+    button:hover { background: var(--wenge); }
+
+    #message {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--lavender);
+      text-align: center;
+      min-height: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    #graph {
+      background: white;
+      padding: 24px;
+      border-radius: 3px;
+      width: 580px;
+      min-height: 400px;
+      box-shadow: 0 4px 24px rgba(72,44,61,0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #graph p {
+      color: var(--lavender);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span>10-Ruby</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="classmates.html">Classmates</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="photos.html">Gallery</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Attendance Tracker</h1>
+    <p>Track daily absences for 10-Ruby</p>
+  </div>
+
+  <div class="main-area">
+    <div class="card">
+      <h2>Attendance Tracker</h2>
+      <label>Select Day</label>
+      <select id="day">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+      </select>
+      <label>Absences</label>
+      <input type="number" id="absences" min="0" placeholder="Enter number">
+      <button py-click="add_data">Submit</button>
+      <button py-click="show_graph">Show Graph</button>
+      <button py-click="reset_attendance" style="background: var(--wenge);">Reset</button>
+      <div id="message"></div>
+    </div>
+
+    <div id="graph">
+      <p>Enter data to see the graph.</p>
+    </div>
+  </div>
+
+  <script type="py" src="attendance_main.py"></script>
+
+</body>
+</html>

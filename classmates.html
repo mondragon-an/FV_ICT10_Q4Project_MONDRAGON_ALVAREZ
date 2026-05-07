@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Classmates - 10-Ruby</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <py-config>
+    packages = []
+  </py-config>
+  <style>
+    :root {
+      --dark-puce:   #482C3D;
+      --deep-ruby:   #8B445C;
+      --lavender:    #A38893;
+      --white-coffee:#E6DCDB;
+      --wenge:       #735453;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--white-coffee);
+      color: var(--dark-puce);
+      min-height: 100vh;
+    }
+
+    nav {
+      background-color: var(--dark-puce);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav span {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white-coffee);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    nav a {
+      color: var(--lavender);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white-coffee); }
+
+    .page-header {
+      background-color: var(--deep-ruby);
+      padding: 48px 40px 40px;
+      color: var(--white-coffee);
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(230,220,219,0.7);
+      letter-spacing: 0.06em;
+    }
+
+    .content {
+      max-width: 860px;
+      margin: 50px auto;
+      padding: 0 24px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wenge);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--lavender);
+      border-radius: 3px;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--dark-puce);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus { border-color: var(--deep-ruby); }
+    .field input::placeholder { color: var(--lavender); }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    button {
+      padding: 11px 26px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    #addBtn {
+      background-color: var(--dark-puce);
+      color: var(--white-coffee);
+    }
+
+    #showBtn {
+      background-color: var(--deep-ruby);
+      color: var(--white-coffee);
+    }
+
+    .list-box {
+      background: white;
+      border-left: 4px solid var(--deep-ruby);
+      padding: 24px 28px;
+      border-radius: 3px;
+    }
+
+    .list-box .list-title {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    #output {
+      font-size: 13.5px;
+      line-height: 2;
+      color: var(--dark-puce);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span>10-Ruby</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="classmates.html">Classmates</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="photos.html">Gallery</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Grade 10 Classmates</h1>
+    <p>Add and view classmates from our section</p>
+  </div>
+
+  <div class="content">
+    <div class="input-row">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="nameInput" placeholder="Full name" />
+      </div>
+      <div class="field">
+        <label>Section</label>
+        <input type="text" id="sectionInput" placeholder="Section" />
+      </div>
+      <div class="field">
+        <label>Favorite Subject</label>
+        <input type="text" id="subjectInput" placeholder="Subject" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="addBtn" py-click="add_classmate">Add Classmate</button>
+      <button id="showBtn" py-click="show_list">Show List</button>
+    </div>
+
+    <div class="list-box">
+      <div class="list-title">Classmate List</div>
+      <div id="output"></div>
+    </div>
+  </div>
+
+  <script type="py" src="classmates_main.py"></script>
+
+</body>
+</html>

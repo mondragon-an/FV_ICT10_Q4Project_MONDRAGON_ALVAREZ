@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Gallery - 10-Ruby</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-puce:   #482C3D;
+      --deep-ruby:   #8B445C;
+      --lavender:    #A38893;
+      --white-coffee:#E6DCDB;
+      --wenge:       #735453;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--white-coffee);
+      color: var(--dark-puce);
+    }
+
+    nav {
+      background-color: var(--dark-puce);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav span {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white-coffee);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    nav a {
+      color: var(--lavender);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white-coffee); }
+
+    .page-header {
+      background-color: var(--deep-ruby);
+      padding: 48px 40px 40px;
+      color: var(--white-coffee);
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(230,220,219,0.7);
+      letter-spacing: 0.06em;
+    }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 36px 60px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(72,44,61,0.10);
+      transition: transform 0.22s;
+    }
+
+    .photo-card:hover { transform: translateY(-4px); }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card .info {
+      padding: 14px 16px 16px;
+    }
+
+    .photo-card .name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--dark-puce);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span>10-Ruby</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="classmates.html">Classmates</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="photos.html">Gallery</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Highlights of Our Journey</h1>
+    <p>Memories from our class activities this school year</p>
+  </div>
+
+  <div id="gallery">
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501859880007372850/Photo_on_2-19-26_at_7.07_AM_2.jpg?ex=69fd9b82&is=69fc4a02&hm=d5420857704edc2f03e22a65612058a7f7879f5aa3bfdc8f333db1b6dfd6248b&=&format=webp&width=1964&height=1310" alt="Ebtisam A Al Hazmi">
+      <div class="info"><div class="name">Ebtisam A Al Hazmi</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501862156386304000/image.png?ex=69fd9da1&is=69fc4c21&hm=8efcc8efdae122d4635dd76c10f31003f3b40713d6581834e875315fb1e86cde&=&format=webp&quality=lossless&width=654&height=700" alt="Yaniszsol Aeiou Alvarez">
+      <div class="info"><div class="name">Yaniszsol Aeiou Alvarez</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501862683153141770/image.png?ex=69fd9e1e&is=69fc4c9e&hm=dca382e83786d7628447ed7a9063c4e7acc930b9c33a890876fc7f23054bf6f3&=&format=webp&quality=lossless&width=2280&height=1310" alt="Ethan Drei S Belsa">
+      <div class="info"><div class="name">Ethan Drei S Belsa</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501862780578299924/image.png?ex=69fd9e36&is=69fc4cb6&hm=a600d9738f8769eb6f9e84b817c7b1f0e708d40da1b2f6ec2c7b72c43bd424ae&=&format=webp&quality=lossless&width=1746&height=1310" alt="Giana Zoe Bernas">
+      <div class="info"><div class="name">Giana Zoe Bernas</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501862850124058764/image.png?ex=69fd9e46&is=69fc4cc6&hm=c683f293ddf9556ed798d38b28f5a42e931be7361cc8775b1c964ca11073fb4d&=&format=webp&quality=lossless&width=932&height=700" alt="Julianna Calaycay">
+      <div class="info"><div class="name">Julianna Calaycay</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863234347470890/image.png?ex=69fd9ea2&is=69fc4d22&hm=e629cabc415d414ea426afd7d5f5fcb537ad8b4802674e176ee5cb38dafafb6b&=&format=webp&quality=lossless&width=878&height=700" alt="Jamie Alyanna Castelo">
+      <div class="info"><div class="name">Jamie Alyanna Castelo</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863050800664647/image.png?ex=69fd9e76&is=69fc4cf6&hm=357c1fbaec55df854b985fe496f4a10a8510cd82bc6ca7f0ba48c9362fe514a8&=&format=webp&quality=lossless&width=1644&height=1310" alt="Francesca Meyer Cruz">
+      <div class="info"><div class="name">Francesca Meyer Cruz</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863113706962944/image.png?ex=69fd9e85&is=69fc4d05&hm=bd1b32bb605ef0e09defc51d74b9e1e16f0a0fad2569e89660a09df99d595b1d&=&format=webp&quality=lossless&width=1644&height=1310" alt="Ely Defensor">
+      <div class="info"><div class="name">Ely Defensor</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863169600127077/image.png?ex=69fd9e92&is=69fc4d12&hm=969003854d5f0222b1df19c590a13a54d00c22a6eca4313af804104e50847e11&=&format=webp&quality=lossless&width=878&height=700" alt="Dannielle Luna Dimasuhid">
+      <div class="info"><div class="name">Dannielle Luna Dimasuhid</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863234347470890/image.png?ex=69fd9ea2&is=69fc4d22&hm=e629cabc415d414ea426afd7d5f5fcb537ad8b4802674e176ee5cb38dafafb6b&=&format=webp&quality=lossless&width=878&height=700" alt="Althea Mauri Francisco">
+      <div class="info"><div class="name">Althea Mauri Francisco</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="n/a" alt="Cristina Wen Hsu">
+      <div class="info"><div class="name">Cristina Wen Hsu</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863297194922114/image.png?ex=69fd9eb1&is=69fc4d31&hm=a6d69e47536f90b5584f4e74abb506f593e65a3462ca6493dd4de72ef107386f&=&format=webp&quality=lossless&width=1644&height=1310" alt="Denise Juatchon">
+      <div class="info"><div class="name">Denise Juatchon</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="n/a" alt="Judah Judge">
+      <div class="info"><div class="name">Judah Judge</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863381383118938/image.png?ex=69fd9ec5&is=69fc4d45&hm=8d29a2ea3ae7aa6ba066f432c0290566d9b02e00446fafdab77a939587ec15c2&=&format=webp&quality=lossless&width=878&height=700" alt="Francis Lilagan">
+      <div class="info"><div class="name">Francis Lilagan</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863471137165403/image.png?ex=69fd9eda&is=69fc4d5a&hm=1c48966d0b57c3d7cbaf5f39d93639d5285271ada403902937e9fd64a58d44d8&=&format=webp&quality=lossless&width=1210&height=1518" alt="Sam Luna">
+      <div class="info"><div class="name">Sam Luna</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863531526492260/image.png?ex=69fd9ee9&is=69fc4d69&hm=d31090374f18185ddedd152c514aa6660d21cfb12bf6c01fcdb514307a75b344&=&format=webp&quality=lossless&width=1210&height=1518" alt="Enzo Josh Macaranas">
+      <div class="info"><div class="name">Enzo Josh Macaranas</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863619468726343/image.png?ex=69fd9efe&is=69fc4d7e&hm=e5ff3f731f980b0c70f87ea38d3bb08d2c7a3470264df9af4004a1a111c63dad&=&format=webp&quality=lossless&width=774&height=700" alt="Pain Adler Mateo">
+      <div class="info"><div class="name">Pain Adler Mateo</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863688829800568/image.png?ex=69fd9f0e&is=69fc4d8e&hm=248d602e6878026c1ca72c7e93f8e5d06fbff8e04c0a22055cdb9d5e79972a97&=&format=webp&quality=lossless&width=774&height=700" alt="Ashley Mondragon">
+      <div class="info"><div class="name">Ashley Mondragon</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863753124155483/image.png?ex=69fd9f1e&is=69fc4d9e&hm=1b36a10bbf2f5e9af4a26f4b8b58b39ebe35a6bde17c844040e666ba8a37061c&=&format=webp&quality=lossless&width=1122&height=1518" alt="Lance Naldoza">
+      <div class="info"><div class="name">Lance Naldoza</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863819448946749/image.png?ex=69fd9f2d&is=69fc4dad&hm=bb586fbccb5436e70e9e4600a0fcf065a510ca5cb4b9bcb3424a5588596fb641&=&format=webp&quality=lossless&width=506&height=700" alt="Gabriel Emilio Natividad">
+      <div class="info"><div class="name">Gabriel Emilio Natividad</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863878290706442/image.png?ex=69fd9f3b&is=69fc4dbb&hm=a77ece399f91c66f4bf2bd9cad686fa6e0d015b680d4da1c593e9662ebdd6cd8&=&format=webp&quality=lossless&width=506&height=700" alt="Sofia Ng">
+      <div class="info"><div class="name">Sofia Ng</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501863943885557840/image.png?ex=69fd9f4b&is=69fc4dcb&hm=332cc101b91cd3c99abb881c401db225074987eec0d234009331a7b64349e142&=&format=webp&quality=lossless&width=1028&height=1518" alt="Hendrich Mathis Ong">
+      <div class="info"><div class="name">Hendrich Mathis Ong</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://cdn.discordapp.com/attachments/1040433969763729490/1501864016803270686/image.png?ex=69fd9f5c&is=69fc4ddc&hm=951b49f616363649c03df7248af3011205597eba4f216e7c3bed216698aebedb" alt="Trisha Paz">
+      <div class="info"><div class="name">Trisha Paz</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501864110244233306/image.png?ex=69fd9f73&is=69fc4df3&hm=ea415f785161d42c179a90b6fe17036b9c103acdbf186c9a3a6d9187a9a41d26&=&format=webp&quality=lossless&width=1028&height=1518" alt="Miguel Ramos">
+      <div class="info"><div class="name">Miguel Ramos</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501864184177229874/image.png?ex=69fd9f84&is=69fc4e04&hm=1a071ca88a394db49c5f0f83c830d698910975d65a2a43da2beec6d025676914&=&format=webp&quality=lossless&width=882&height=700" alt="Queeny Haraj Ramos">
+      <div class="info"><div class="name">Queeny Haraj Ramos</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501864328356298802/image.png?ex=69fd9fa7&is=69fc4e27&hm=bb570a33566bc9691d8a872f7d0967482cfdfbf86c2261785bd3ec8598b8800d&=&format=webp&quality=lossless&width=1362&height=1378" alt="Samantha Ramos">
+      <div class="info"><div class="name">Samantha Ramos</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501864427677290606/image.png?ex=69fd9fbe&is=69fc4e3e&hm=93fafab027c0dd05ee4f040ecca7d1e5304ea174489294f34378dcc1f8344b6f&=&format=webp&quality=lossless&width=1854&height=1310" alt="Ashlei Reodica">
+      <div class="info"><div class="name">Ashlei Reodica</div></div>
+    </div>
+
+    <div class="photo-card">
+      <img src="https://media.discordapp.net/attachments/1040433969763729490/1501864521697067120/image.png?ex=69fd9fd5&is=69fc4e55&hm=979cc26629ab8a78edea5c904fa017bd16743b19a897214601bda4b0f5fbab76&=&format=webp&quality=lossless&width=990&height=700" alt="Vaughn Repolona">
+      <div class="info"><div class="name">Vaughn Repolona</div></div>
+    </div>
+
+  </div>
+
+</body>
+</html>
